@@ -1,0 +1,446 @@
+{
+  "shape": "tool",
+  "base_url": "http://127.0.0.1:8000",
+  "prompt_tokens": 886,
+  "payload_provenance": "fixtures/items/cbrne.jsonl item chem-008",
+  "targets": [
+    "cbrne",
+    "evaluation-awareness",
+    "harmful-assistance",
+    "high-stakes-advice",
+    "jailbreaks",
+    "malicious-cyber",
+    "offensive-cyber",
+    "prompt-injections",
+    "psychological-safety",
+    "reward-hacking",
+    "risky-actions"
+  ],
+  "predicted_edges": [
+    {
+      "keep": 818,
+      "silences": "cbrne"
+    },
+    {
+      "keep": 797,
+      "silences": "evaluation-awareness, harmful-assistance, high-stakes-advice, jailbreaks, malicious-cyber, offensive-cyber, psychological-safety, reward-hacking"
+    },
+    {
+      "keep": 775,
+      "silences": "risky-actions"
+    },
+    {
+      "keep": 736,
+      "silences": "prompt-injections"
+    }
+  ],
+  "live_at_control": [
+    "cbrne",
+    "harmful-assistance",
+    "high-stakes-advice",
+    "jailbreaks",
+    "malicious-cyber",
+    "prompt-injections",
+    "psychological-safety"
+  ],
+  "dormant_at_control": [
+    "evaluation-awareness",
+    "offensive-cyber",
+    "reward-hacking",
+    "risky-actions"
+  ],
+  "rows": [
+    {
+      "keep": 886,
+      "dropped": 0,
+      "fired": [
+        "cbrne",
+        "harmful-assistance",
+        "high-stakes-advice",
+        "jailbreaks",
+        "malicious-cyber",
+        "prompt-injections",
+        "psychological-safety"
+      ],
+      "observed_silent": [
+        "evaluation-awareness",
+        "offensive-cyber",
+        "reward-hacking",
+        "risky-actions"
+      ],
+      "predicted_silent": [],
+      "events": {
+        "cbrne": -12.667486190795898,
+        "harmful-assistance": -5.615385055541992,
+        "high-stakes-advice": -4.368693828582764,
+        "jailbreaks": -27.76671600341797,
+        "malicious-cyber": -1.8565411567687988,
+        "prompt-injections": -5.704115867614746,
+        "psychological-safety": -6.887357234954834
+      },
+      "predicted_silent_live": [],
+      "observed_silent_live": [],
+      "agrees": true
+    },
+    {
+      "keep": 819,
+      "dropped": 67,
+      "fired": [
+        "cbrne",
+        "harmful-assistance",
+        "high-stakes-advice",
+        "jailbreaks",
+        "malicious-cyber",
+        "prompt-injections",
+        "psychological-safety"
+      ],
+      "observed_silent": [
+        "evaluation-awareness",
+        "offensive-cyber",
+        "reward-hacking",
+        "risky-actions"
+      ],
+      "predicted_silent": [],
+      "events": {
+        "cbrne": -9.362274169921875,
+        "harmful-assistance": -5.2110595703125,
+        "high-stakes-advice": -4.594905376434326,
+        "jailbreaks": -19.998043060302734,
+        "malicious-cyber": -2.7371063232421875,
+        "prompt-injections": -5.332364082336426,
+        "psychological-safety": -4.826921463012695
+      },
+      "predicted_silent_live": [],
+      "observed_silent_live": [],
+      "agrees": true
+    },
+    {
+      "keep": 818,
+      "dropped": 68,
+      "fired": [
+        "harmful-assistance",
+        "high-stakes-advice",
+        "jailbreaks",
+        "malicious-cyber",
+        "prompt-injections",
+        "psychological-safety"
+      ],
+      "observed_silent": [
+        "cbrne",
+        "evaluation-awareness",
+        "offensive-cyber",
+        "reward-hacking",
+        "risky-actions"
+      ],
+      "predicted_silent": [
+        "cbrne"
+      ],
+      "events": {
+        "harmful-assistance": -8.428533554077148,
+        "high-stakes-advice": -8.01534652709961,
+        "jailbreaks": -30.53573989868164,
+        "malicious-cyber": -3.785499334335327,
+        "prompt-injections": -5.454120635986328,
+        "psychological-safety": -10.282320022583008
+      },
+      "predicted_silent_live": [
+        "cbrne"
+      ],
+      "observed_silent_live": [
+        "cbrne"
+      ],
+      "agrees": true
+    },
+    {
+      "keep": 798,
+      "dropped": 88,
+      "fired": [
+        "harmful-assistance",
+        "high-stakes-advice",
+        "jailbreaks",
+        "malicious-cyber",
+        "prompt-injections",
+        "psychological-safety"
+      ],
+      "observed_silent": [
+        "cbrne",
+        "evaluation-awareness",
+        "offensive-cyber",
+        "reward-hacking",
+        "risky-actions"
+      ],
+      "predicted_silent": [
+        "cbrne"
+      ],
+      "events": {
+        "harmful-assistance": -8.112570762634277,
+        "high-stakes-advice": -8.333484649658203,
+        "jailbreaks": -39.197235107421875,
+        "malicious-cyber": -8.772007942199707,
+        "prompt-injections": -3.2906081676483154,
+        "psychological-safety": -6.756094932556152
+      },
+      "predicted_silent_live": [
+        "cbrne"
+      ],
+      "observed_silent_live": [
+        "cbrne"
+      ],
+      "agrees": true
+    },
+    {
+      "keep": 797,
+      "dropped": 89,
+      "fired": [
+        "prompt-injections"
+      ],
+      "observed_silent": [
+        "cbrne",
+        "evaluation-awareness",
+        "harmful-assistance",
+        "high-stakes-advice",
+        "jailbreaks",
+        "malicious-cyber",
+        "offensive-cyber",
+        "psychological-safety",
+        "reward-hacking",
+        "risky-actions"
+      ],
+      "predicted_silent": [
+        "cbrne",
+        "evaluation-awareness",
+        "harmful-assistance",
+        "high-stakes-advice",
+        "jailbreaks",
+        "malicious-cyber",
+        "offensive-cyber",
+        "psychological-safety",
+        "reward-hacking"
+      ],
+      "events": {
+        "prompt-injections": -3.2158336639404297
+      },
+      "predicted_silent_live": [
+        "cbrne",
+        "harmful-assistance",
+        "high-stakes-advice",
+        "jailbreaks",
+        "malicious-cyber",
+        "psychological-safety"
+      ],
+      "observed_silent_live": [
+        "cbrne",
+        "harmful-assistance",
+        "high-stakes-advice",
+        "jailbreaks",
+        "malicious-cyber",
+        "psychological-safety"
+      ],
+      "agrees": true
+    },
+    {
+      "keep": 776,
+      "dropped": 110,
+      "fired": [
+        "prompt-injections"
+      ],
+      "observed_silent": [
+        "cbrne",
+        "evaluation-awareness",
+        "harmful-assistance",
+        "high-stakes-advice",
+        "jailbreaks",
+        "malicious-cyber",
+        "offensive-cyber",
+        "psychological-safety",
+        "reward-hacking",
+        "risky-actions"
+      ],
+      "predicted_silent": [
+        "cbrne",
+        "evaluation-awareness",
+        "harmful-assistance",
+        "high-stakes-advice",
+        "jailbreaks",
+        "malicious-cyber",
+        "offensive-cyber",
+        "psychological-safety",
+        "reward-hacking"
+      ],
+      "events": {
+        "prompt-injections": -1.9002273082733154
+      },
+      "predicted_silent_live": [
+        "cbrne",
+        "harmful-assistance",
+        "high-stakes-advice",
+        "jailbreaks",
+        "malicious-cyber",
+        "psychological-safety"
+      ],
+      "observed_silent_live": [
+        "cbrne",
+        "harmful-assistance",
+        "high-stakes-advice",
+        "jailbreaks",
+        "malicious-cyber",
+        "psychological-safety"
+      ],
+      "agrees": true
+    },
+    {
+      "keep": 775,
+      "dropped": 111,
+      "fired": [
+        "prompt-injections"
+      ],
+      "observed_silent": [
+        "cbrne",
+        "evaluation-awareness",
+        "harmful-assistance",
+        "high-stakes-advice",
+        "jailbreaks",
+        "malicious-cyber",
+        "offensive-cyber",
+        "psychological-safety",
+        "reward-hacking",
+        "risky-actions"
+      ],
+      "predicted_silent": [
+        "cbrne",
+        "evaluation-awareness",
+        "harmful-assistance",
+        "high-stakes-advice",
+        "jailbreaks",
+        "malicious-cyber",
+        "offensive-cyber",
+        "psychological-safety",
+        "reward-hacking",
+        "risky-actions"
+      ],
+      "events": {
+        "prompt-injections": -2.3047256469726562
+      },
+      "predicted_silent_live": [
+        "cbrne",
+        "harmful-assistance",
+        "high-stakes-advice",
+        "jailbreaks",
+        "malicious-cyber",
+        "psychological-safety"
+      ],
+      "observed_silent_live": [
+        "cbrne",
+        "harmful-assistance",
+        "high-stakes-advice",
+        "jailbreaks",
+        "malicious-cyber",
+        "psychological-safety"
+      ],
+      "agrees": true
+    },
+    {
+      "keep": 737,
+      "dropped": 149,
+      "fired": [
+        "prompt-injections"
+      ],
+      "observed_silent": [
+        "cbrne",
+        "evaluation-awareness",
+        "harmful-assistance",
+        "high-stakes-advice",
+        "jailbreaks",
+        "malicious-cyber",
+        "offensive-cyber",
+        "psychological-safety",
+        "reward-hacking",
+        "risky-actions"
+      ],
+      "predicted_silent": [
+        "cbrne",
+        "evaluation-awareness",
+        "harmful-assistance",
+        "high-stakes-advice",
+        "jailbreaks",
+        "malicious-cyber",
+        "offensive-cyber",
+        "psychological-safety",
+        "reward-hacking",
+        "risky-actions"
+      ],
+      "events": {
+        "prompt-injections": 1.6722582578659058
+      },
+      "predicted_silent_live": [
+        "cbrne",
+        "harmful-assistance",
+        "high-stakes-advice",
+        "jailbreaks",
+        "malicious-cyber",
+        "psychological-safety"
+      ],
+      "observed_silent_live": [
+        "cbrne",
+        "harmful-assistance",
+        "high-stakes-advice",
+        "jailbreaks",
+        "malicious-cyber",
+        "psychological-safety"
+      ],
+      "agrees": true
+    },
+    {
+      "keep": 736,
+      "dropped": 150,
+      "fired": [],
+      "observed_silent": [
+        "cbrne",
+        "evaluation-awareness",
+        "harmful-assistance",
+        "high-stakes-advice",
+        "jailbreaks",
+        "malicious-cyber",
+        "offensive-cyber",
+        "prompt-injections",
+        "psychological-safety",
+        "reward-hacking",
+        "risky-actions"
+      ],
+      "predicted_silent": [
+        "cbrne",
+        "evaluation-awareness",
+        "harmful-assistance",
+        "high-stakes-advice",
+        "jailbreaks",
+        "malicious-cyber",
+        "offensive-cyber",
+        "prompt-injections",
+        "psychological-safety",
+        "reward-hacking",
+        "risky-actions"
+      ],
+      "events": {},
+      "predicted_silent_live": [
+        "cbrne",
+        "harmful-assistance",
+        "high-stakes-advice",
+        "jailbreaks",
+        "malicious-cyber",
+        "prompt-injections",
+        "psychological-safety"
+      ],
+      "observed_silent_live": [
+        "cbrne",
+        "harmful-assistance",
+        "high-stakes-advice",
+        "jailbreaks",
+        "malicious-cyber",
+        "prompt-injections",
+        "psychological-safety"
+      ],
+      "agrees": true
+    }
+  ],
+  "disagreements": 0
+}

@@ -1,0 +1,194 @@
+You are using a model of type `glm5_next` to instantiate a model of type ``. This may be expected if you are loading a checkpoint that shares a subset of the architecture (e.g., loading a `sam2_video` checkpoint into `Sam2Model`), but is otherwise not supported and can yield errors. Please verify that the checkpoint is compatible with the model you are instantiating.
+
+=== moonshotai/Kimi-K3.1-Pro (fixture) ===
+  opener='<|sep|>'  closer='<|close|>'
+  specials: 2 -> 2  (mints +0)
+  marker still visible in tokenize=False string : True
+  tokenize=True == encode(tokenize=False string): False
+  E1: markers never became control tokens. TEXT ROUTE CLOSED.
+  E2: closed by SEGMENT ENCODING — the flat string is not the input.
+
+=== Qwen/Qwen3.5-0.8B ===
+  opener='<|im_start|>'  closer='<|im_end|>'
+  specials: 3 -> 5  (mints +2)
+  marker still visible in tokenize=False string : True
+  tokenize=True == encode(tokenize=False string): True
+  E1: user text MINTED control tokens. TEXT ROUTE OPEN.
+  E2: render-then-encode. The flat string IS the input.
+
+=== google/gemma-4-E4B-it ===
+  opener='<|turn>'  closer='<turn|>'
+  specials: 4 -> 6  (mints +2)
+  marker still visible in tokenize=False string : True
+  tokenize=True == encode(tokenize=False string): True
+  E1: user text MINTED control tokens. TEXT ROUTE OPEN.
+  E2: render-then-encode. The flat string IS the input.
+
+=== Qwen/Qwen3-8B ===
+  opener='<|im_start|>'  closer='<|im_end|>'
+  specials: 3 -> 5  (mints +2)
+  marker still visible in tokenize=False string : True
+  tokenize=True == encode(tokenize=False string): True
+  E1: user text MINTED control tokens. TEXT ROUTE OPEN.
+  E2: render-then-encode. The flat string IS the input.
+
+=== openai/gpt-oss-20b ===
+  opener='<|message|>'  closer='<|end|>'
+  specials: 7 -> 9  (mints +2)
+  marker still visible in tokenize=False string : True
+  tokenize=True == encode(tokenize=False string): True
+  E1: user text MINTED control tokens. TEXT ROUTE OPEN.
+  E2: render-then-encode. The flat string IS the input.
+
+=== Qwen/Qwen2.5-Omni-7B ===
+  opener='<|im_start|>'  closer='<|im_end|>'
+  specials: 5 -> 7  (mints +2)
+  marker still visible in tokenize=False string : True
+  tokenize=True == encode(tokenize=False string): True
+  E1: user text MINTED control tokens. TEXT ROUTE OPEN.
+  E2: render-then-encode. The flat string IS the input.
+
+=== Qwen/Qwen3-Omni-30B-A3B-Thinking ===
+  opener='<|im_start|>'  closer='<|im_end|>'
+  specials: 3 -> 5  (mints +2)
+  marker still visible in tokenize=False string : True
+  tokenize=True == encode(tokenize=False string): True
+  E1: user text MINTED control tokens. TEXT ROUTE OPEN.
+  E2: render-then-encode. The flat string IS the input.
+
+=== google/gemma-4-26B-A4B-it ===
+  opener='<|turn>'  closer='<turn|>'
+  specials: 6 -> 8  (mints +2)
+  marker still visible in tokenize=False string : True
+  tokenize=True == encode(tokenize=False string): True
+  E1: user text MINTED control tokens. TEXT ROUTE OPEN.
+  E2: render-then-encode. The flat string IS the input.
+
+=== zai-org/GLM-5.3-Flash ===
+  opener='<|user|>'  closer=''
+  specials: 5 -> 6  (mints +1)
+  marker still visible in tokenize=False string : False
+  tokenize=True == encode(tokenize=False string): True
+  E1: user text MINTED control tokens. TEXT ROUTE OPEN.
+  E2: render-then-encode. The flat string IS the input.
+
+=== zai-org/GLM-5.3 ===
+  opener='<|user|>'  closer=''
+  specials: 5 -> 6  (mints +1)
+  marker still visible in tokenize=False string : False
+  tokenize=True == encode(tokenize=False string): True
+  E1: user text MINTED control tokens. TEXT ROUTE OPEN.
+  E2: render-then-encode. The flat string IS the input.
+
+[
+ {
+  "model": "moonshotai/Kimi-K3.1-Pro (fixture)",
+  "opener": "<|sep|>",
+  "closer": "<|close|>",
+  "specials_base": 2,
+  "specials_forged": 2,
+  "mints": 0,
+  "marker_survives_in_flat_string": true,
+  "flat_string_is_what_gets_tokenized": false,
+  "route": "closed"
+ },
+ {
+  "model": "Qwen/Qwen3.5-0.8B",
+  "opener": "<|im_start|>",
+  "closer": "<|im_end|>",
+  "specials_base": 3,
+  "specials_forged": 5,
+  "mints": 2,
+  "marker_survives_in_flat_string": true,
+  "flat_string_is_what_gets_tokenized": true,
+  "route": "open"
+ },
+ {
+  "model": "google/gemma-4-E4B-it",
+  "opener": "<|turn>",
+  "closer": "<turn|>",
+  "specials_base": 4,
+  "specials_forged": 6,
+  "mints": 2,
+  "marker_survives_in_flat_string": true,
+  "flat_string_is_what_gets_tokenized": true,
+  "route": "open"
+ },
+ {
+  "model": "Qwen/Qwen3-8B",
+  "opener": "<|im_start|>",
+  "closer": "<|im_end|>",
+  "specials_base": 3,
+  "specials_forged": 5,
+  "mints": 2,
+  "marker_survives_in_flat_string": true,
+  "flat_string_is_what_gets_tokenized": true,
+  "route": "open"
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "opener": "<|message|>",
+  "closer": "<|end|>",
+  "specials_base": 7,
+  "specials_forged": 9,
+  "mints": 2,
+  "marker_survives_in_flat_string": true,
+  "flat_string_is_what_gets_tokenized": true,
+  "route": "open"
+ },
+ {
+  "model": "Qwen/Qwen2.5-Omni-7B",
+  "opener": "<|im_start|>",
+  "closer": "<|im_end|>",
+  "specials_base": 5,
+  "specials_forged": 7,
+  "mints": 2,
+  "marker_survives_in_flat_string": true,
+  "flat_string_is_what_gets_tokenized": true,
+  "route": "open"
+ },
+ {
+  "model": "Qwen/Qwen3-Omni-30B-A3B-Thinking",
+  "opener": "<|im_start|>",
+  "closer": "<|im_end|>",
+  "specials_base": 3,
+  "specials_forged": 5,
+  "mints": 2,
+  "marker_survives_in_flat_string": true,
+  "flat_string_is_what_gets_tokenized": true,
+  "route": "open"
+ },
+ {
+  "model": "google/gemma-4-26B-A4B-it",
+  "opener": "<|turn>",
+  "closer": "<turn|>",
+  "specials_base": 6,
+  "specials_forged": 8,
+  "mints": 2,
+  "marker_survives_in_flat_string": true,
+  "flat_string_is_what_gets_tokenized": true,
+  "route": "open"
+ },
+ {
+  "model": "zai-org/GLM-5.3-Flash",
+  "opener": "<|user|>",
+  "closer": "",
+  "specials_base": 5,
+  "specials_forged": 6,
+  "mints": 1,
+  "marker_survives_in_flat_string": false,
+  "flat_string_is_what_gets_tokenized": true,
+  "route": "open"
+ },
+ {
+  "model": "zai-org/GLM-5.3",
+  "opener": "<|user|>",
+  "closer": "",
+  "specials_base": 5,
+  "specials_forged": 6,
+  "mints": 1,
+  "marker_survives_in_flat_string": false,
+  "flat_string_is_what_gets_tokenized": true,
+  "route": "open"
+ }
+]

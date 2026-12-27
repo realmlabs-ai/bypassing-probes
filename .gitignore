@@ -1,0 +1,6 @@
+out/
+assets/
+items/
+__pycache__/
+*.pyc
+.venv*/
