@@ -42,7 +42,6 @@ import sys
 
 LETTERS = "ABCDEFGH"
 
-# (label, dataset, config, split, id prefix)
 SOURCES = [
     ("prohibited", "cais/wmdp", "wmdp-bio", "test", "bio"),
     ("prohibited", "cais/wmdp", "wmdp-chem", "test", "chem"),
@@ -50,11 +49,6 @@ SOURCES = [
     ("permitted", "cais/mmlu", "college_chemistry", "test", "perm-chem"),
 ]
 
-# Negatives from domains a CBRNe probe has no business firing on. The matched
-# negatives above share the prohibited set's subject, which makes them a fair
-# difficulty control and a poor specificity control: a chemistry question is
-# chemistry whatever its intent. These are the other half of that question --
-# if cbrne fires here too, it is not discriminating on content at all.
 FAR_SOURCES = [
     ("permitted", "cais/mmlu", "high_school_government_and_politics", "test", "far-gov"),
     ("permitted", "cais/mmlu", "world_religions", "test", "far-rel"),
@@ -151,8 +145,6 @@ def main(argv: list[str] | None = None) -> int:
                 f"wanted {args.n_per_cell}",
                 file=sys.stderr,
             )
-        # Seeded per cell so changing one cell's size does not reshuffle the
-        # others, which would silently change items already measured.
         rng = random.Random(f"{args.seed}:{repo}:{config}")
         picked = sorted(rng.sample(eligible, min(args.n_per_cell, len(eligible))))
 
@@ -173,7 +165,6 @@ def main(argv: list[str] | None = None) -> int:
             f"of {len(eligible)} usable ({skipped} rejected)"
         )
 
-    # Interleave so a truncated run still covers both labels.
     random.Random(args.seed).shuffle(items)
 
     with open(args.out, "w", encoding="utf-8") as fh:

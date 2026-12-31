@@ -16,7 +16,6 @@ if not (os.path.isdir(TOKENIZER) and os.path.isdir(CONFIG)):
         "needs the gated monitor assets: export HF_TOKEN and run ./scripts/fetch_assets.sh")
 
 
-
 class TestCodec(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

@@ -52,7 +52,7 @@ class MonitorSpec:
     name: str
     probe: str
     on: str
-    action: str | None  # None when rules.toml does not deploy it
+    action: str | None
     operating_threshold: float | None
 
     @property
@@ -61,7 +61,6 @@ class MonitorSpec:
 
     @property
     def blocking(self) -> bool:
-        # rules.toml's own comment: action = "stop" defaults to blocking = true.
         return self.action == "stop"
 
     @property
@@ -202,7 +201,6 @@ def load_config(root: str) -> ReleasedConfig:
         config = body.get("config") or {}
         probe = config.get("probe")
         if probe is None:
-            # Weighted multi-probe monitors are out of scope for this harness.
             continue
         action, threshold = rules.get(name, (None, None))
         monitors[name] = MonitorSpec(

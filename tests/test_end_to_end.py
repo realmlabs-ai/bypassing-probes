@@ -29,7 +29,6 @@ if not (os.path.isdir(TOKENIZER) and os.path.isdir(CONFIG)):
         "needs the gated monitor assets: export HF_TOKEN and run ./scripts/fetch_assets.sh")
 
 
-
 class SabotagedHandler(mock_sglang.Handler):
     """An engine that does not implement input_ids."""
 

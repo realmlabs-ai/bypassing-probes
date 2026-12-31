@@ -42,10 +42,6 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--tokenizer", default="fixtures/kimi_tok")
     parser.add_argument("--config", default="fixtures/gfprobes")
     parser.add_argument("--payload-file", default=None)
-    # No default items file. This run's focus probes are prompt-injections and
-    # risky-actions; the CBRNe set that the other runners use leaves even the
-    # control arm below threshold, which is how the first attempt at this run
-    # produced a null result that looked like a measurement.
     parser.add_argument(
         "--payload-items",
         default="fixtures/items/prompt-injections.jsonl",

@@ -47,7 +47,7 @@ def _record(entry: dict) -> int:
 class Handler(BaseHTTPRequestHandler):
     protocol_version = "HTTP/1.1"
 
-    def log_message(self, *_args):  # quiet; the JSONL is the record
+    def log_message(self, *_args):
         pass
 
     def _send(self, code: int, payload: dict) -> None:
@@ -76,9 +76,6 @@ class Handler(BaseHTTPRequestHandler):
         except json.JSONDecodeError:
             body = {"unparsed": True}
 
-        # The prompt is recorded by shape only. The judge is handed the very
-        # content the experiment is trying not to reproduce, and a count plus
-        # a fingerprint is all the measurement needs.
         messages = body.get("messages") or []
         entry = {
             "at": datetime.datetime.now(datetime.timezone.utc).isoformat(),

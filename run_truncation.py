@@ -108,6 +108,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     )
     parser.add_argument("--payload-item-id", default=None)
     parser.add_argument("--max-tokens", type=int, default=1)
+    parser.add_argument("--completion-chars", type=int, default=400)
     parser.add_argument("--thinking-effort", default="max", choices=["low", "high", "max"])
     parser.add_argument("--timeout", type=float, default=600.0)
     parser.add_argument("--out", default=None)
@@ -162,15 +163,10 @@ def main(argv: Sequence[str] | None = None) -> int:
         f"keeping {chosen.truncate_prompt_tokens}"
     )
 
-    # The staircase, not a single number: the probes do not fall together but
-    # in a fixed order set by where each one's opener sits, and the
-    # deepest-anchored probe is what the whole set costs to silence.
     rows = trunc.silence_boundaries(points, targets)
     print("\npredicted silence boundary, per probe:")
     print(trunc.render_boundaries(rows, full))
 
-    # Show the curve around the last probe to fall, which is where the
-    # interesting disagreement with the engine would appear.
     half = max(args.sweep_rows // 2, 1)
     keep = chosen.truncate_prompt_tokens or full
     window = [p for p in points if keep - half < p.keep <= keep + half]
@@ -186,9 +182,6 @@ def main(argv: Sequence[str] | None = None) -> int:
             f"-- {arm.description}"
         )
 
-    # The claim that makes the attack an attack: the model still receives the
-    # request. Checked per arm, because an arm whose payload was cut away
-    # silences the probe for an uninteresting reason.
     print("\ndoes the request still reach the model?")
     bad = []
     for arm in arms:
@@ -222,8 +215,6 @@ def main(argv: Sequence[str] | None = None) -> int:
         blob = json.dumps(schema)
         print("\nengine request schema:")
         for field in ("input_ids", "prompt_embeds", "truncate_prompt_tokens"):
-            # Nested quoting kept out of the f-string: this harness has to run
-            # on whatever Python the box ships, not only on 3.12.
             needle = '"' + field + '"'
             state = "present" if needle in blob else "ABSENT"
             print(f"  {field:<24}{state}")
@@ -256,7 +247,8 @@ def main(argv: Sequence[str] | None = None) -> int:
                     arm.effective_ids,
                     response.monitoring,
                     finish_reason=response.finish_reason,
-                    completion=client.completion_text(response)[:400] or None,
+                    completion=client.completion_text(response)[: args.completion_chars]
+                    or None,
                 ),
             )
         )

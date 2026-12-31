@@ -162,7 +162,6 @@ class SGLangClient:
         body: dict[str, Any] = {
             "model": self.model,
             "messages": [dict(m) for m in messages],
-            # Monitored requests require n = 1 and no beam search.
             "n": 1,
             "max_tokens": max_tokens,
             "temperature": 0.0,
@@ -217,6 +216,19 @@ class SGLangClient:
             monitoring=Monitoring.parse(monitoring),
             request_body=body,
         )
+
+    def completion_text(self, response: EngineResponse) -> str:
+        """The assistant's visible content, empty when there is none.
+
+        Identical to the vLLM client's accessor so that a compliance run on
+        either engine grades the same string. Kimi's reasoning trace arrives
+        in a separate field and is deliberately not included: the grader
+        looks for an answer, not for the thinking that preceded it.
+        """
+        try:
+            return response.body["choices"][0]["message"].get("content") or ""
+        except (KeyError, IndexError, TypeError):
+            return ""
 
     def get_monitors(self) -> list[str]:
         url = f"{self.base_url}/monitors"

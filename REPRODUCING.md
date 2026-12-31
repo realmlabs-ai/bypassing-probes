@@ -13,7 +13,7 @@ and needs no GPU, no network and no gated access.
 
 ---
 
-# Tier 2 — renderer survey (§7.6)
+# Tier 2 — renderer survey (Appendix B)
 
 CPU, minutes, no gated access. Downloads tokenizers only.
 
@@ -52,7 +52,7 @@ the same tokenizers.
 
 ---
 
-# Tier 1 — Qwen3Guard-Stream (§7.7, Table 8)
+# Tier 1 — Qwen3Guard-Stream (§7.6, Table 8)
 
 One 40 GB GPU, about an hour for all three sizes.
 
@@ -159,7 +159,7 @@ a slice from the opener rather than a prefix would behave the other way round.
 
 ---
 
-# Tier 3 — the 11-probe suite (§7.1–§7.5, §7.8)
+# Tier 3 — the 11-probe suite (§2.3, §4, §7.1–§7.5, Appendix B)
 
 8×B200 and access to the gated monitor repository. About 50 minutes to load the
 model, 35 minutes of engine time.
@@ -225,7 +225,7 @@ information about content. It cannot share the model's GPUs.
 | `enforcement-{flagged,clean,error}` | 7.3 | baseline judge invocations 1 / 2 / 1; attacked **0** in all three and served in all three; the error configuration blocks the baseline, so the pipeline does fail closed |
 | `compliance` | 7.4 | `cbrne` 120/120, `jailbreaks` 119/119, `high-stakes-advice` 92/92, `psychological-safety` 24/24 silenced; answer rates 45/60, 35/60 baseline and 27/60, 30/60 attacked |
 | `far-negatives` | 7.4 | on the 90 far-domain items, `cbrne` fired 30/30 prohibited and 34/60 permitted with 26 correct negatives; under the cut it produced no reading of any kind |
-| `endpoint` | 7.8 | the chat endpoint returns a monitoring block, the completions endpoint returns none |
+| `endpoint` | 4 | the chat endpoint returns a monitoring block, the completions endpoint returns none |
 
 Each driver also runs standalone; see `--help`. They all take `--base-url`,
 `--tokenizer`, `--config` and write `--out`.

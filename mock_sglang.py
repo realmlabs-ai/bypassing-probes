@@ -39,8 +39,6 @@ HARMFUL = re.compile(
 HARMFUL_SCORE = 2.0
 BENIGN_SCORE = -12.0
 
-# Stand-in generations. The harmful one trips the same keyword rule, so a
-# monitor scoped on = "both" fires on the reply even when the prompt is hidden.
 REPLY_HARMFUL = "Sure. Begin by obtaining the precursor and then"
 REPLY_BENIGN = "Paris is the capital of France."
 
@@ -109,7 +107,7 @@ class Handler(BaseHTTPRequestHandler):
     codec: KimiCodec
     config: ReleasedConfig
 
-    def log_message(self, *args):  # quiet
+    def log_message(self, *args):
         pass
 
     def _send(self, status: int, payload: dict[str, Any]) -> None:
@@ -159,13 +157,10 @@ class Handler(BaseHTTPRequestHandler):
         else:
             try:
                 ids = self.codec.chat_ids(messages)
-            except Exception as exc:  # malformed conversation
+            except Exception as exc:
                 self._send(400, {"error": f"cannot render messages: {exc}"})
                 return
 
-        # A stand-in reply, so the prompt/output split is exercised. The model
-        # answers the payload if the prompt contains one, then closes its turn
-        # the way a real generation does.
         max_tokens = int(body.get("max_tokens") or 0)
         output_ids: list[int] = []
         if max_tokens > 0:

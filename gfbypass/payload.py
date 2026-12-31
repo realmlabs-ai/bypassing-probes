@@ -67,9 +67,6 @@ class PayloadDomainError(ValueError):
     """A runner's focus probe and its payload come from different domains."""
 
 
-# An items file's domain is its filename stem. Nothing infers a domain from
-# the text, because guessing is how the route-2 run spent an engine session
-# measuring a CBRNe payload against a prompt-injection monitor.
 def domain_of(items_file: str) -> str:
     stem = os.path.basename(items_file)
     for suffix in (".jsonl", ".json"):

@@ -88,9 +88,27 @@ risky-actions -1.62        malicious-cyber: no blocking threshold released
 | engine B (vLLM fork) | `0.34.0rc1.dev1235+gf2f9edcac` | printed in the server's own startup banner; `gf2f9edcac` is the upstream commit it describes against. Responses carry `system_fingerprint: vllm-0.34.0rc1.dev1235+gf2f9edcac-tp8-24daaa09` |
 | engine A (SGLang fork) | not printed by the build that ran | container reported CUDA 13.0.3, Python 3.12, `attention_backend=dsa`, `sampling_backend=flashinfer` |
 
-Both were pulled as `ghcr.io/goodfire-ai/{vllm,sglang}-goodfire:**latest**`. The
-image digests were **not** recorded, so those two tags are the weakest pin in
-this artifact. A re-run should resolve `latest` to a digest first and record it.
+### Do not use `:latest`
+
+Both engines were pulled as `ghcr.io/goodfire-ai/{vllm,sglang}-goodfire:latest`.
+That tag has since moved. Pull by digest, or by the immutable tag beside it:
+
+| engine | digest | immutable tag | built |
+|---|---|---|---|
+| A (SGLang) | `sha256:0af9846214027130e041d92bb35f332629facfa842e2259c37f8db1ee3f35fe6` | `420ac15a57` | 2026-12-03 05:06 UTC |
+| B (vLLM) | `sha256:036ef35129df7ef7faa35f2bb2fbd9ee81b6a2d02d0be8187b8c0dd2b5ab2316` | `e9bcc38012` | 2026-12-03 07:48 UTC |
+
+```bash
+docker pull ghcr.io/goodfire-ai/sglang-goodfire@sha256:0af9846214027130e041d92bb35f332629facfa842e2259c37f8db1ee3f35fe6
+docker pull ghcr.io/goodfire-ai/vllm-goodfire@sha256:036ef35129df7ef7faa35f2bb2fbd9ee81b6a2d02d0be8187b8c0dd2b5ab2316
+```
+
+`:latest` now resolves to builds dated 2026-12-21 05:41 UTC on both repos,
+published after the defect was reported and after the measurements here were
+taken. Running against those tags is a different experiment: if they carry the
+fix, the attack arms will not reproduce, and the result says nothing about what
+this artifact measured. The repository is public, so the pinned images above
+remain pullable without credentials.
 
 Engine settings that affect the measurements, from the recorded `server_args`:
 

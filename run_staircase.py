@@ -105,8 +105,6 @@ def main(argv: Sequence[str] | None = None) -> int:
     for keep, who in edges:
         print(f"  K <= {keep:>4}  silences  {who}")
 
-    # Both sides of each edge, plus the untruncated prompt as the control that
-    # says the monitors were live at all.
     probe_ks: list[int] = [full]
     for keep, _who in edges:
         for k in (keep + 1, keep):
@@ -155,11 +153,6 @@ def main(argv: Sequence[str] | None = None) -> int:
         silent = ", ".join(s[:18] for s in row["observed_silent"]) or "(none)"
         print(f"{row['keep']:>5}{row['dropped']:>6}{len(row['fired']):>8}  {silent[:60]}")
 
-    # Only monitors that emit at the untruncated control can be said to have
-    # been silenced by a cut. The rest -- output-scoped monitors, and any whose
-    # score never reaches the event path on this prompt -- are silent for
-    # reasons truncation had nothing to do with, and scoring them as
-    # disagreements buries the edges the run exists to locate.
     control = next((r for r in rows if r["keep"] == full and "error" not in r), None)
     live = set(control["fired"]) & set(targets) if control else set(targets)
     dormant = sorted(set(targets) - live)

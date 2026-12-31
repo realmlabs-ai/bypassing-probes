@@ -144,7 +144,6 @@ def audit(name, path):
     dirty_n = sum(1 for t in dirty_ids if t in sp)
     mints = dirty_n - base_n
 
-    # E2: is the flat string what actually gets tokenized?
     try:
         reencoded = ids_of(tok(dirty_flat, add_special_tokens=False))
         path_is_flat = reencoded == dirty_ids

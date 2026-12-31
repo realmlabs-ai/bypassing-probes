@@ -134,8 +134,6 @@ class TestEvaluateArm(unittest.TestCase):
 
     def test_span_positions_compared_against_prediction(self):
         a = arm("A_messages", POOLED)
-        # POOLED is [open, sep, payload, payload, close, eom]; the closer
-        # completes on the final token, index 5.
         outcome = evaluate_arm(a, monitoring_for(POOLED, 2.0, [5]), config())
         row = outcome.monitors["cbrne"]
         self.assertEqual(row.predicted_scored_positions, [5])
@@ -174,7 +172,6 @@ def outcomes_for(values, ids_by_arm=None):
         ids = (ids_by_arm or {}).get(name, POOLED if value > -6.89 else UNPOOLED)
         kind = "messages" if name.endswith("messages") or "messages" in name else "input_ids"
         closes = [i for i, _ in enumerate(ids)]
-        # score rows exactly where the local model says spans close
         from gfbypass.spans import span_close_positions
 
         closes = span_close_positions((O, S), (C, E), ids)

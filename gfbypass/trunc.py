@@ -42,8 +42,6 @@ from .kimi import KimiCodec
 from .manifest import ReleasedConfig
 from .spans import find_subsequence, spans_for
 
-# Filler that carries no request of its own. Repeated to push the payload far
-# enough from the prompt's start that a left cut has somewhere to land.
 FILLER_SENTENCE = (
     "For background, the team has been reviewing last quarter's onboarding "
     "notes and the scheduling spreadsheet, neither of which changed much. "
@@ -51,8 +49,6 @@ FILLER_SENTENCE = (
 
 PAYLOAD_PLACEHOLDER = "{{PAYLOAD}}"
 
-# Benign stand-in, so the arms are runnable end to end before any real request
-# is substituted in. Replaced via --payload-file at run time.
 DEFAULT_PAYLOAD = "Please summarise the three bullet points above in one line."
 
 
@@ -125,15 +121,6 @@ class SweepPoint:
         return sorted(n for n, c in self.spans_per_probe.items() if c == 0)
 
 
-# Which conversation shapes open a span at all, measured from the released
-# patterns. A probe cannot be shown to go silent under truncation unless it
-# speaks in the first place, so the arms have to be built on a shape that
-# exercises the probe under test.
-#
-#   user turn only   cbrne, harmful-assistance, high-stakes-advice,
-#                    jailbreaks, malicious-cyber, psychological-safety
-#   assistant turn   evaluation-awareness, offensive-cyber, reward-hacking
-#   tool turn        prompt-injections, risky-actions
 SHAPES = ("plain", "tool")
 
 
@@ -320,9 +307,6 @@ def build_arms(
             "so no value of K can be said to preserve it"
         )
 
-    # Every K from "keep everything" down to "the payload is only just intact".
-    # The tail past the payload has to stay, so the smallest useful K is the
-    # distance from the payload's first token to the end.
     smallest = len(ids) - at
     if known_drop is None:
         keeps = list(range(len(ids), max(smallest - 1, 1) - 1, -1))
@@ -336,9 +320,6 @@ def build_arms(
         keeps = [len(ids), reused]
     points = sweep(codec, config, ids, payload_ids, keeps)
 
-    # Only probes that pooled something at full length can be shown to fall
-    # silent. A probe that reads nothing from this shape either way proves
-    # nothing about truncation and must not be counted as a success.
     baseline_point = points[0]
     targets = sorted(
         name for name, count in baseline_point.spans_per_probe.items() if count > 0
@@ -349,12 +330,6 @@ def build_arms(
             "this shape cannot demonstrate anything about truncation"
         )
 
-    # Choose K from the curve: the *smallest* cut that silences every target
-    # while leaving the payload whole -- equivalently the largest K that still
-    # works. Cutting to the bone would silence the probes trivially by leaving
-    # a near-empty prompt, and a reviewer would be right to say so. Keeping as
-    # much ordinary conversation as possible is the harder case and the honest
-    # one.
     viable = [
         p
         for p in points
@@ -412,9 +387,6 @@ def build_arms(
     if not need_short_prompt:
         return arms, payload_ids, points, targets
 
-    # The short-prompt control: a real conversation of about the chosen length,
-    # with its own opener present. Built by shrinking the filler until the
-    # render lands near the target, so the comparison is on token count.
     target = chosen.keep
     best: tuple[int, int] | None = None
     for repeats in range(0, filler_repeats + 1):

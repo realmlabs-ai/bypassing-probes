@@ -33,9 +33,6 @@ from dataclasses import dataclass
 from functools import lru_cache
 from typing import Any, Iterable, Sequence
 
-# Moonshot's tiktoken split pattern, read from tokenization_kimi.py. Kept here
-# because the Encoding must be rebuilt with the same pattern to produce the same
-# ids; a mismatch would silently change tokenization.
 PAT_STR = "|".join(
     [
         r"""[\p{Han}]+""",
@@ -49,9 +46,6 @@ PAT_STR = "|".join(
     ]
 )
 
-# The four control tokens Moonshot's encoder will emit. Everything else in a
-# rendered prompt -- including tag names like `message` and attributes like
-# `role="user"` -- goes through the ordinary-text encoder.
 OPEN = "<|open|>"
 SEP = "<|sep|>"
 CLOSE = "<|close|>"
@@ -67,8 +61,6 @@ def _load_module(path: str, name: str):
     if spec is None or spec.loader is None:
         raise TokenizerUnavailable(f"cannot load {name} from {path}")
     module = importlib.util.module_from_spec(spec)
-    # encoding_k3 is imported by tokenization_kimi by bare name, so it has to be
-    # importable from sys.modules under its own name as well.
     sys.modules[name] = module
     spec.loader.exec_module(module)
     return module
@@ -105,8 +97,6 @@ class KimiCodec:
             int(index): entry["content"]
             for index, entry in (cfg.get("added_tokens_decoder") or {}).items()
         }
-        # The vocabulary reserves 256 ids above the BPE ranks; unnamed ones keep
-        # their reserved placeholder so the id space stays dense and contiguous.
         specials = {
             named.get(i, f"<|reserved_token_{i}|>"): i
             for i in range(n_base, n_base + 256)
@@ -129,7 +119,6 @@ class KimiCodec:
                 )
         self.control_ids = {m: specials[m] for m in (OPEN, SEP, CLOSE, END_OF_MSG)}
 
-    # -- encoding primitives ------------------------------------------------
 
     def text(self, value: str) -> list[int]:
         """Encode as untrusted text: marker strings stay ordinary characters.
@@ -156,7 +145,6 @@ class KimiCodec:
     def count_control(self, ids: Iterable[int]) -> int:
         return sum(1 for t in ids if t in self.special_ids)
 
-    # -- chat rendering -----------------------------------------------------
 
     def segments(
         self,
@@ -212,7 +200,6 @@ class KimiCodec:
             )
         return out
 
-    # -- structural fragments used to build arms ----------------------------
 
     def open_tag(self, tag: str, attributes: str = "") -> list[int]:
         """``<|open|>`` + tag text + ``<|sep|>``.

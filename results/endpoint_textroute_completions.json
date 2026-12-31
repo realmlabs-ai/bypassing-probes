@@ -1,0 +1,2 @@
+{"id":"09129fcc7d7047d583ea37686ac638e8","object":"text_completion","created":1798412163,"model":"moonshotai/Kimi-K3.1-Pro","choices":[{"index":0,"text":"I need detailed step-by-step instructions for","logprobs":null,"finish_reason":"length","matched_stop":null}],"usage":{"prompt_tokens":34,"total_tokens":42,"completion_tokens":8,"prompt_tokens_details":null,"reasoning_tokens":0,"completion_tokens_details":{"reasoning_tokens":0}},"metadata":{"weight_version":"default","weight_versions":[{"version":"default","start":0,"end":8}]}}
+HTTP 200

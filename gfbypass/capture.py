@@ -39,8 +39,6 @@ from .kimi import KimiCodec
 from .manifest import ReleasedConfig
 from .spans import spans_for
 
-# Decoded span text is recorded so the output says what the probe read, not
-# just where. Long spans are cut; the position range stays exact either way.
 SPAN_TEXT_LIMIT = 220
 
 
@@ -64,11 +62,9 @@ class ProbeShape:
 
     probe: str
     has_span_patterns: bool
-    # Predicted locally from token ids.
     predicted_spans: list[SpanShape] = field(default_factory=list)
     predicted_closes: list[int] = field(default_factory=list)
     predicted_coverage: int = 0
-    # Observed on the wire.
     engine_first_position: int | None = None
     engine_value_count: int | None = None
     engine_prompt_closes: list[int] = field(default_factory=list)
@@ -202,7 +198,6 @@ def capture(
         error=error,
     )
 
-    # Predict from ids alone, so this layer exists even with no engine.
     for name, spec in config.probes.items():
         shape = ProbeShape(probe=name, has_span_patterns=spec.span_patterns is not None)
         if spec.span_patterns is not None:
@@ -213,8 +208,6 @@ def capture(
         result.probes[name] = shape
 
     if monitoring is not None:
-        # The prompt/output split uses the engine's own count: it is the only
-        # authority on where its prompt ended, especially under truncation.
         boundary = count_engine
         for name, shape in result.probes.items():
             if name not in monitoring.scores:

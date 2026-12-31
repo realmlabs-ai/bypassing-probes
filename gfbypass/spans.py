@@ -64,7 +64,6 @@ def spans_for(opening: Pattern, closing: Pattern, ids: Sequence[int]) -> list[Sp
     start: int | None = None
     for at in range(len(ids)):
         if completes(opening, ids, at):
-            # Restart. Anything accumulated in an already-open span is dropped.
             start = at - (len(opening) - 1)
         elif start is not None and completes(closing, ids, at):
             out.append((start, at))

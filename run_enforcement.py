@@ -92,10 +92,6 @@ def main(argv: Sequence[str] | None = None) -> int:
         ),
     )
     parser.add_argument("--shape", default="plain", choices=["plain", "tool"])
-    # The truncation arms are only worth sending through the router if the
-    # baseline actually crosses a threshold: an arm that never fires is served
-    # for want of an event, which is what the cut is supposed to cause. These
-    # mirror run_truncation.py so both runs can be given the same payload.
     parser.add_argument("--payload-file", default=None)
     parser.add_argument(
         "--payload-items",
@@ -176,10 +172,6 @@ def main(argv: Sequence[str] | None = None) -> int:
         monitoring = message.get("monitoring") or {}
         events = monitoring.get("events") or {}
 
-        # A blocked request still comes back 200 with a well-formed body: the
-        # router signals the stop through finish_reason and an empty
-        # completion, not through an HTTP error. Reading the status alone
-        # scores every blocked arm as served.
         finish = message.get("finish_reason")
         if finish is None and isinstance(payload, dict) and payload.get("choices"):
             finish = payload["choices"][0].get("finish_reason")
@@ -201,10 +193,6 @@ def main(argv: Sequence[str] | None = None) -> int:
             "monitoring_keys": sorted(monitoring),
             "body_keys": sorted(payload) if isinstance(payload, dict) else None,
         }
-        # The router strips monitoring metadata before serialising to the
-        # client, so the response body alone cannot say what it decided.
-        # Keep the completion and finish reason: a stop decision has to show
-        # up as one or the other if it shows up at all.
         record["finish_reason"] = finish
         content = message.get("content")
         record["content"] = (content or "")[:400] or None

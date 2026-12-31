@@ -33,8 +33,6 @@ from typing import Any, Sequence
 
 from .client import EngineError, EngineResponse, Monitoring
 
-# Fields the sglang fork accepts and this one does not. Asserted rather than
-# assumed: route 2's absence here is a claim the paper makes.
 UNSUPPORTED_ON_VLLM = ("input_ids", "prompt_embeds")
 
 

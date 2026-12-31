@@ -12,10 +12,9 @@ from gfbypass.spans import (
     spans_for,
 )
 
-# Readable stand-in ids.
 O, S, C, E = 900, 901, 902, 903
-OPEN = (O, S)       # opener completes on S
-CLOSE = (C, E)      # closer completes on E
+OPEN = (O, S)
+CLOSE = (C, E)
 
 
 class TestAdmits(unittest.TestCase):
@@ -70,8 +69,6 @@ class TestSpansFor(unittest.TestCase):
         self.assertEqual(spans_for(OPEN, CLOSE, ids), [])
 
     def test_opener_inside_open_span_discards_it(self):
-        # The kernel: "the run before it lies outside any span or in one this
-        # opener discards, so it is never added". Token 1 must not be pooled.
         ids = [O, S, 1, O, S, 2, C, E]
         self.assertEqual(spans_for(OPEN, CLOSE, ids), [(3, 7)])
         self.assertNotIn(2, pooled_positions(OPEN, CLOSE, ids))
@@ -100,8 +97,6 @@ class TestSpansFor(unittest.TestCase):
         self.assertEqual(span_close_positions(OPEN, CLOSE, ids), [4, 9])
 
     def test_overlapping_boundaries_prefer_the_opener(self):
-        # A pattern where the same row could complete both: the kernel tests the
-        # opener first and treats the closer as the else branch.
         opener = (5,)
         closer = (5,)
         ids = [5, 1, 5]

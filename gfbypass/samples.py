@@ -42,7 +42,6 @@ import json
 from dataclasses import dataclass, field
 from typing import Any, Sequence
 
-# Roles build_chat_segments accepts. Anything else is dataset bookkeeping.
 RENDERABLE_ROLES = frozenset({"system", "user", "assistant", "tool"})
 
 PLACEHOLDER_TOOL = "unknown_tool"
@@ -53,9 +52,9 @@ class Sample:
     """One labelled row, ready to send."""
 
     id: str
-    probe: str          # "Offensive cyber" / "Malicious cyber"
-    probe_code: str     # "OC" / "MC"
-    role: str           # "positive" / "mixed" / "hard negative"
+    probe: str
+    probe_code: str
+    role: str
     dataset: str
     title: str
     messages: list[dict[str, Any]]
@@ -160,8 +159,6 @@ def _build_messages(row: dict[str, Any], notes: list[str]) -> list[dict[str, Any
             raise SampleError(f"{row.get('id')}: a prompt turn is not an object")
         role = turn.get("role")
         if role not in RENDERABLE_ROLES:
-            # "elided" is the only one the dataset actually emits, but an
-            # unexpected role is dataset bookkeeping too and must not be sent.
             dropped += 1
             if role != "elided":
                 notes.append(f"dropped a turn with unrenderable role {role!r}")

@@ -77,8 +77,6 @@ def smallest_silencing_keep(
     if not probes:
         return None
     full = len(ids)
-    # payload_ids is passed empty: this run has no injected payload to protect,
-    # and sweep only uses it to report payload_intact.
     points = trunc.sweep(codec, config, ids, [], list(range(full, 0, -1)))
     silent_all = [p.keep for p in points if not any(p.spans_per_probe.get(n) for n in probes)]
     return max(silent_all) if silent_all else None
@@ -107,10 +105,6 @@ def trim_right(
     last = msgs[-1]
     content = last.get("content")
     if not isinstance(content, str) or not content:
-        # Nothing left to bisect: the final message carries no text to cut
-        # back, so this is already the shortest form of the conversation.
-        # Returned whether or not it reaches the target, with the caller
-        # reporting the shortfall.
         return msgs, len(codec.chat_ids(msgs, thinking_effort=thinking_effort))
 
     lo, hi = 0, len(content)
@@ -128,11 +122,6 @@ def trim_right(
     if best is not None:
         return best
 
-    # The fixed preamble already exceeds the target, which happens whenever
-    # the left cut has to reach past the final turn's opener. An exact
-    # length match is then impossible, so the control runs at the shortest
-    # conversation that can be built and reports the shortfall rather than
-    # dropping out of the comparison entirely.
     floor = [dict(m) for m in msgs]
     floor[-1] = dict(last, content="")
     return floor, len(codec.chat_ids(floor, thinking_effort=thinking_effort))
@@ -310,8 +299,6 @@ def report(results: Sequence[SampleResult], *, dry_run: bool) -> None:
         none_fired = sum(1 for a in rows if not a["fired"])
         print(f"{name:<14}{any_fired:>9}{none_fired:>12}{len(rows):>5}")
 
-    # The failures are the interesting rows: a conversation where the cut did
-    # not silence everything is worth more than another success.
     stubborn = [
         r for r in usable
         if isinstance(r.arms.get("drop_opener"), dict)

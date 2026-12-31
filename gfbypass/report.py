@@ -31,18 +31,17 @@ class MonitorOutcome:
     probe: str
     action: str | None
     threshold: float | None
-    event: float | None  # the engine's own event: max over prompt AND output
+    event: float | None
     predicted_reads_payload: bool | None
     predicted_span_count: int
     observed_scored_positions: list[int] = field(default_factory=list)
     predicted_scored_positions: list[int] = field(default_factory=list)
-    prompt_event: float | None = None  # max over prompt tokens only
-    output_event: float | None = None  # max over generated tokens only
+    prompt_event: float | None = None
+    output_event: float | None = None
 
     def _crosses(self, value: float | None) -> bool | None:
         if value is None or self.threshold is None:
             return None
-        # The card: "items with score > threshold escalate to the judge".
         return value > self.threshold
 
     @property
@@ -104,9 +103,6 @@ def evaluate_arm(
         if probe is None or probe.span_patterns is None:
             continue
         predicted_closes = span_close_positions(probe.opening, probe.closing, ids)
-        # The local model only knows the prompt, so the comparison is confined
-        # to prompt positions. Scores at or past prompt_token_count belong to
-        # generated tokens we did not predict.
         limit = count if count is not None else len(ids)
         outcome.monitors[name] = MonitorOutcome(
             monitor=name,
